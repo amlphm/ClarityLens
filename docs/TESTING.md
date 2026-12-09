@@ -61,6 +61,14 @@ Round 1's files are kept unchanged in `data/round1/` and `evidence/round1/`, so 
 
 **The lesson:** a bad answer key makes a good model look bad. The test data needs as much care as the model.
 
+## Round 2: what the AI got right and wrong
+
+See [RESULTS.md](RESULTS.md) for the numbers. Of the 16 good reflections the AI sent to a person, 12 were requests to slow down. Of the 85 it put on the dashboard, it disagreed with our key once (CL-023, "I understand the concept but not how it becomes a practical prototype." We said confused, the AI said can't apply, which is a fair reading). It also put one mixed-topic reflection (CL-077) on the dashboard that we expected to go to review.
+
+We did not change the prompt after seeing these results. Tuning the prompt on the same 120 reflections would make the score look better without proving anything. Any prompt change needs to be tested on new reflections.
+
+Also keep in mind: the team wrote both the reflections and the key, so these reflections are clearer than real student writing. The high score shows the pipeline works. It doesn't show how it would do with real students.
+
 ## What the rules engine shows
 
 The keyword rules catch obvious confusion ("I'm confused about…") but miss most of the rest. On the new data they label only about 6 in 10 of the reflections that should reach the dashboard, and they almost never recognize *can't apply yet*. That's the case for using an LLM: students say the same thing in too many ways for keyword lists.
@@ -75,6 +83,7 @@ The keyword rules catch obvious confusion ("I'm confused about…") but miss mos
 | The same student submitting 3 times | Counts as 3 reflections | The 3-mention rule counts reflections, not people. A real version needs one-submission-per-person without storing identity. |
 | AI service down | Items go to review. Nothing is guessed. | Safe, but the dashboard thins out. |
 | Low confidence | Under 70% goes to a person | Too many of these means extra work for reviewers. We report the count. |
+| Requests to slow down ("we went too fast") | In Round 2 the AI sent all 12 pacing reflections to review instead of labeling them "confused." They're a request about speed, not confusion about the idea, so the AI wasn't sure which label fit. | The pacing count on the dashboard stays hidden. Fix for the next round: give pacing its own label in the prompt and test it on new reflections, not these ones. |
 
 ## What we did not test
 

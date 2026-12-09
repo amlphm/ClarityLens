@@ -50,7 +50,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.trusted():return self.respond({'error':'Local access only'},403)
         url=urlparse(self.path)
-        if url.path=='/api/bootstrap':return self.respond({'context':CONTEXT,'csrf':CSRF,'live_available':bool(provider_config()[1] and provider_config()[2]),'provider':provider_config()[0],'live_dataset':live_rows() is not None,'banner':''})
+        if url.path=='/api/bootstrap':return self.respond({'context':CONTEXT,'csrf':CSRF,'live_available':bool(provider_config()[1] and provider_config()[2]),'provider':(provider_config()[0] if provider_config()[1] else 'perplexity').capitalize(),'live_dataset':live_rows() is not None,'banner':''})
         if url.path=='/api/dashboard':
             try: week=int(parse_qs(url.query).get('week',['1'])[0]);assert 1<=week<=6
             except (ValueError,AssertionError):return self.respond({'error':'Invalid week'},400)

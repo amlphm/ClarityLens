@@ -21,6 +21,6 @@ test_review_cannot_publish_sensitive (test_engine.HTTPTests.test_review_cannot_p
 test_static_allowlist (test_engine.HTTPTests.test_static_allowlist) ... ok
 
 ----------------------------------------------------------------------
-Ran 21 tests in 0.530s
+Ran 21 tests in 0.529s
 
 OK

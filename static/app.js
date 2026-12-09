@@ -133,7 +133,7 @@ async function faculty() {
   </section>
 
   ${stuck.length ? `<section class="section card stuck"><div class="kicker">Still stuck across weeks</div>
-    ${stuck.map(s => `<p><strong>${esc(themeName(s.theme))}</strong> came up again in Weeks ${s.weeks.join(' and ')}. The topics are different, but students struggle with the same kind of thinking: telling close ideas apart.</p>`).join('')}
+    ${stuck.map(s => `<p><strong>${esc(themeName(s.theme))}</strong> came up again in Weeks ${s.weeks.slice(0,-1).join(', ')} and ${s.weeks.at(-1)}. The topics are different, but students struggle with the same kind of thinking: telling close ideas apart.</p>`).join('')}
   </section>` : ''}
 
   <section class="section card loop">
