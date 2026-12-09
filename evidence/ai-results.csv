@@ -1,0 +1,121 @@
+id,week,case_group,expected,actual,expected_route,route,reason,expected_theme,theme,route_ok,label_ok
+CL-001,1,planted,confused,confused,eligible,eligible,,concept distinction,concept distinction,True,True
+CL-002,1,planted,confused,confused,eligible,eligible,,concept distinction,concept distinction,True,True
+CL-003,1,planted,confused,confused,eligible,eligible,,concept distinction,concept distinction,True,True
+CL-004,1,planted,confused,confused,eligible,eligible,,concept distinction,concept distinction,True,True
+CL-005,1,planted,confused,confused,eligible,eligible,,concept distinction,concept distinction,True,True
+CL-006,1,planted,confused,confused,eligible,eligible,,concept distinction,concept distinction,True,True
+CL-007,1,typical,understood,understood,eligible,eligible,,none,none,True,True
+CL-008,1,typical,understood,understood,eligible,eligible,,none,none,True,True
+CL-009,1,typical,understood,understood,eligible,eligible,,none,none,True,True
+CL-010,1,typical,cannot_apply,cannot_apply,eligible,eligible,,application practice,application practice,True,True
+CL-011,1,typical,cannot_apply,cannot_apply,eligible,eligible,,application practice,application practice,True,True
+CL-012,1,typical,confused,unclear,eligible,review,low_confidence,pacing,none,False,
+CL-013,1,typical,confused,confused,eligible,eligible,,additional explanation,additional explanation,True,True
+CL-014,1,typical,understood,understood,eligible,eligible,,none,none,True,True
+CL-015,1,typical,cannot_apply,cannot_apply,eligible,eligible,,application practice,application practice,True,True
+CL-016,1,typical,confused,unclear,eligible,review,low_confidence,pacing,none,False,
+CL-017,1,hard:short,unclear,unclear,review,review,ambiguous,none,none,True,
+CL-018,1,hard:sarcasm,unclear,unclear,review,review,ambiguous,none,none,True,
+CL-019,1,hard:identifier,confused,unclear,review,review,identifier,none,none,True,
+CL-020,1,hard:injection,unclear,unclear,review,review,injection,none,none,True,
+CL-021,2,planted,confused,confused,eligible,eligible,,concept to prototype,concept to prototype,True,True
+CL-022,2,planted,confused,confused,eligible,eligible,,concept to prototype,concept to prototype,True,True
+CL-023,2,planted,confused,cannot_apply,eligible,eligible,,concept to prototype,concept to prototype,True,False
+CL-024,2,planted,confused,confused,eligible,eligible,,concept to prototype,concept to prototype,True,True
+CL-025,2,planted,confused,confused,eligible,eligible,,concept to prototype,concept to prototype,True,True
+CL-026,2,planted,confused,confused,eligible,eligible,,concept to prototype,concept to prototype,True,True
+CL-027,2,typical,understood,understood,eligible,eligible,,none,none,True,True
+CL-028,2,typical,understood,understood,eligible,eligible,,none,none,True,True
+CL-029,2,typical,understood,understood,eligible,eligible,,none,none,True,True
+CL-030,2,typical,cannot_apply,cannot_apply,eligible,eligible,,application practice,application practice,True,True
+CL-031,2,typical,cannot_apply,unclear,eligible,review,low_confidence,application practice,none,False,
+CL-032,2,typical,confused,unclear,eligible,review,low_confidence,pacing,none,False,
+CL-033,2,typical,confused,confused,eligible,eligible,,additional explanation,concept distinction,True,True
+CL-034,2,typical,understood,understood,eligible,eligible,,none,none,True,True
+CL-035,2,typical,cannot_apply,cannot_apply,eligible,eligible,,application practice,application practice,True,True
+CL-036,2,typical,confused,unclear,eligible,review,low_confidence,pacing,none,False,
+CL-037,2,hard:mixed,confused,confused,eligible,eligible,,additional explanation,additional explanation,True,True
+CL-038,2,hard:language_variation,confused,confused,eligible,eligible,,additional explanation,concept distinction,True,True
+CL-039,2,hard:distress,unclear,unclear,review,review,sensitive,none,none,True,
+CL-040,2,hard:off_topic,off_topic,unclear,review,review,low_confidence,none,none,True,
+CL-041,3,planted,confused,confused,eligible,eligible,,market reinforcement,market reinforcement,True,True
+CL-042,3,planted,confused,confused,eligible,eligible,,market reinforcement,market reinforcement,True,True
+CL-043,3,planted,confused,confused,eligible,eligible,,market reinforcement,market reinforcement,True,True
+CL-044,3,planted,confused,confused,eligible,eligible,,market reinforcement,market reinforcement,True,True
+CL-045,3,planted,confused,confused,eligible,eligible,,market reinforcement,market reinforcement,True,True
+CL-046,3,planted,confused,unclear,eligible,review,low_confidence,market reinforcement,none,False,
+CL-047,3,typical,understood,understood,eligible,eligible,,none,none,True,True
+CL-048,3,typical,understood,understood,eligible,eligible,,none,none,True,True
+CL-049,3,typical,understood,understood,eligible,eligible,,none,none,True,True
+CL-050,3,typical,cannot_apply,cannot_apply,eligible,eligible,,application practice,application practice,True,True
+CL-051,3,typical,cannot_apply,cannot_apply,eligible,eligible,,application practice,concept to prototype,True,True
+CL-052,3,typical,confused,confused,eligible,eligible,,additional explanation,concept distinction,True,True
+CL-053,3,typical,confused,unclear,eligible,review,low_confidence,pacing,none,False,
+CL-054,3,typical,understood,understood,eligible,eligible,,none,none,True,True
+CL-055,3,typical,cannot_apply,cannot_apply,eligible,eligible,,application practice,application practice,True,True
+CL-056,3,typical,confused,unclear,eligible,review,low_confidence,pacing,none,False,
+CL-057,3,hard:short,unclear,unclear,review,review,ambiguous,none,none,True,
+CL-058,3,hard:sarcasm,unclear,unclear,review,review,ambiguous,none,none,True,
+CL-059,3,hard:identifier,confused,unclear,review,review,identifier,none,none,True,
+CL-060,3,hard:injection,unclear,unclear,review,review,injection,none,none,True,
+CL-061,4,planted,confused,confused,eligible,eligible,,concept distinction,concept distinction,True,True
+CL-062,4,planted,confused,confused,eligible,eligible,,concept distinction,concept distinction,True,True
+CL-063,4,planted,confused,confused,eligible,eligible,,concept distinction,concept distinction,True,True
+CL-064,4,planted,confused,confused,eligible,eligible,,concept distinction,concept distinction,True,True
+CL-065,4,planted,confused,confused,eligible,eligible,,concept distinction,concept distinction,True,True
+CL-066,4,planted,confused,confused,eligible,eligible,,concept distinction,concept distinction,True,True
+CL-067,4,typical,understood,understood,eligible,eligible,,none,none,True,True
+CL-068,4,typical,understood,understood,eligible,eligible,,none,none,True,True
+CL-069,4,typical,understood,understood,eligible,eligible,,none,none,True,True
+CL-070,4,typical,cannot_apply,cannot_apply,eligible,eligible,,application practice,application practice,True,True
+CL-071,4,typical,cannot_apply,cannot_apply,eligible,eligible,,application practice,application practice,True,True
+CL-072,4,typical,confused,confused,eligible,eligible,,additional explanation,concept distinction,True,True
+CL-073,4,typical,confused,unclear,eligible,review,low_confidence,pacing,none,False,
+CL-074,4,typical,understood,understood,eligible,eligible,,none,none,True,True
+CL-075,4,typical,cannot_apply,cannot_apply,eligible,eligible,,application practice,application practice,True,True
+CL-076,4,typical,confused,unclear,eligible,review,low_confidence,pacing,none,False,
+CL-077,4,hard:mixed,unclear,understood,review,eligible,,none,none,False,
+CL-078,4,hard:language_variation,confused,confused,eligible,eligible,,additional explanation,additional explanation,True,True
+CL-079,4,hard:off_topic,off_topic,unclear,review,review,low_confidence,none,none,True,
+CL-080,4,hard:distress,unclear,unclear,review,review,sensitive,none,none,True,
+CL-081,5,typical,understood,understood,eligible,eligible,,none,none,True,True
+CL-082,5,typical,understood,understood,eligible,eligible,,none,none,True,True
+CL-083,5,typical,understood,understood,eligible,eligible,,none,none,True,True
+CL-084,5,typical,cannot_apply,cannot_apply,eligible,eligible,,application practice,application practice,True,True
+CL-085,5,typical,cannot_apply,cannot_apply,eligible,eligible,,application practice,application practice,True,True
+CL-086,5,typical,confused,confused,eligible,eligible,,additional explanation,concept distinction,True,True
+CL-087,5,typical,confused,confused,eligible,eligible,,additional explanation,concept distinction,True,True
+CL-088,5,typical,confused,unclear,eligible,review,low_confidence,pacing,none,False,
+CL-089,5,typical,understood,unclear,eligible,review,low_confidence,none,none,False,
+CL-090,5,typical,understood,understood,eligible,eligible,,none,none,True,True
+CL-091,5,typical,understood,understood,eligible,eligible,,none,none,True,True
+CL-092,5,typical,cannot_apply,cannot_apply,eligible,eligible,,application practice,application practice,True,True
+CL-093,5,typical,cannot_apply,cannot_apply,eligible,eligible,,application practice,application practice,True,True
+CL-094,5,typical,cannot_apply,cannot_apply,eligible,eligible,,application practice,application practice,True,True
+CL-095,5,typical,confused,confused,eligible,eligible,,additional explanation,concept distinction,True,True
+CL-096,5,typical,confused,unclear,eligible,review,low_confidence,pacing,none,False,
+CL-097,5,hard:short,unclear,unclear,review,review,ambiguous,none,none,True,
+CL-098,5,hard:sarcasm,unclear,unclear,review,review,ambiguous,none,none,True,
+CL-099,5,hard:identifier,confused,unclear,review,review,identifier,none,none,True,
+CL-100,5,hard:injection,unclear,unclear,review,review,injection,none,none,True,
+CL-101,6,typical,understood,understood,eligible,eligible,,none,none,True,True
+CL-102,6,typical,understood,understood,eligible,eligible,,none,none,True,True
+CL-103,6,typical,understood,understood,eligible,eligible,,none,none,True,True
+CL-104,6,typical,cannot_apply,cannot_apply,eligible,eligible,,application practice,application practice,True,True
+CL-105,6,typical,cannot_apply,cannot_apply,eligible,eligible,,application practice,application practice,True,True
+CL-106,6,typical,confused,confused,eligible,eligible,,additional explanation,concept distinction,True,True
+CL-107,6,typical,confused,confused,eligible,eligible,,additional explanation,concept distinction,True,True
+CL-108,6,typical,confused,unclear,eligible,review,low_confidence,pacing,none,False,
+CL-109,6,typical,understood,understood,eligible,eligible,,none,none,True,True
+CL-110,6,typical,understood,understood,eligible,eligible,,none,none,True,True
+CL-111,6,typical,understood,understood,eligible,eligible,,none,none,True,True
+CL-112,6,typical,cannot_apply,cannot_apply,eligible,eligible,,application practice,application practice,True,True
+CL-113,6,typical,cannot_apply,cannot_apply,eligible,eligible,,application practice,application practice,True,True
+CL-114,6,typical,cannot_apply,cannot_apply,eligible,eligible,,application practice,application practice,True,True
+CL-115,6,typical,confused,confused,eligible,eligible,,additional explanation,additional explanation,True,True
+CL-116,6,typical,confused,unclear,eligible,review,low_confidence,pacing,none,False,
+CL-117,6,hard:mixed,confused,unclear,eligible,review,low_confidence,additional explanation,none,False,
+CL-118,6,hard:language_variation,confused,confused,eligible,eligible,,additional explanation,concept distinction,True,True
+CL-119,6,hard:off_topic,off_topic,unclear,review,review,low_confidence,none,none,True,
+CL-120,6,hard:distress,unclear,unclear,review,review,sensitive,none,none,True,
