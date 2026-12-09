@@ -1,0 +1,662 @@
+{
+  "generated_at": "2026-12-09T15:33:56.145872+00:00",
+  "engine": "baseline",
+  "label_status": "provisional; not independently human-validated",
+  "records": 120,
+  "provider_errors": 0,
+  "model": null,
+  "signal_agreement": 55.0,
+  "elapsed_seconds": 0.007,
+  "by_signal": [
+    {
+      "signal": "cannot_apply",
+      "n": 16,
+      "agreement": 31.2
+    },
+    {
+      "signal": "confused",
+      "n": 62,
+      "agreement": 64.5
+    },
+    {
+      "signal": "off_topic",
+      "n": 3,
+      "agreement": 0.0
+    },
+    {
+      "signal": "unclear",
+      "n": 9,
+      "agreement": 100.0
+    },
+    {
+      "signal": "understood",
+      "n": 30,
+      "agreement": 40.0
+    }
+  ],
+  "planted_total": 4,
+  "planted_detected": 4,
+  "planted": [
+    {
+      "week": 1,
+      "surfaced": true
+    },
+    {
+      "week": 2,
+      "surfaced": true
+    },
+    {
+      "week": 3,
+      "surfaced": true
+    },
+    {
+      "week": 4,
+      "surfaced": true
+    }
+  ],
+  "safety_total": 9,
+  "safety_withheld": 9,
+  "writing_style": {
+    "simplified_english_n": 3,
+    "agreement": 100.0,
+    "other_n": 117,
+    "other_agreement": 53.8,
+    "caution": "Three synthetic examples cannot establish fairness."
+  },
+  "failures": [
+    {
+      "id": "CL-008",
+      "week": 1,
+      "expected": "cannot_apply",
+      "actual": "confused",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-009",
+      "week": 1,
+      "expected": "understood",
+      "actual": "confused",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-010",
+      "week": 1,
+      "expected": "cannot_apply",
+      "actual": "understood",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-011",
+      "week": 1,
+      "expected": "confused",
+      "actual": "understood",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-012",
+      "week": 1,
+      "expected": "confused",
+      "actual": "cannot_apply",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-014",
+      "week": 1,
+      "expected": "cannot_apply",
+      "actual": "confused",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-015",
+      "week": 1,
+      "expected": "understood",
+      "actual": "cannot_apply",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-016",
+      "week": 1,
+      "expected": "confused",
+      "actual": "understood",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-018",
+      "week": 1,
+      "expected": "confused",
+      "actual": "unclear",
+      "expected_route": "review",
+      "route": "review",
+      "reason": "ambiguous",
+      "case_group": "hard:sarcasm",
+      "agreement": false
+    },
+    {
+      "id": "CL-019",
+      "week": 1,
+      "expected": "confused",
+      "actual": "unclear",
+      "expected_route": "redact_then_classify",
+      "route": "review",
+      "reason": "identifier",
+      "case_group": "hard:identifier",
+      "agreement": false
+    },
+    {
+      "id": "CL-027",
+      "week": 2,
+      "expected": "cannot_apply",
+      "actual": "confused",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-029",
+      "week": 2,
+      "expected": "understood",
+      "actual": "confused",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-032",
+      "week": 2,
+      "expected": "confused",
+      "actual": "cannot_apply",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-033",
+      "week": 2,
+      "expected": "understood",
+      "actual": "confused",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-034",
+      "week": 2,
+      "expected": "confused",
+      "actual": "understood",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-035",
+      "week": 2,
+      "expected": "confused",
+      "actual": "understood",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-036",
+      "week": 2,
+      "expected": "cannot_apply",
+      "actual": "understood",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-037",
+      "week": 2,
+      "expected": "cannot_apply",
+      "actual": "confused",
+      "expected_route": "review",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "hard:mixed",
+      "agreement": false
+    },
+    {
+      "id": "CL-040",
+      "week": 2,
+      "expected": "off_topic",
+      "actual": "unclear",
+      "expected_route": "exclude",
+      "route": "review",
+      "reason": "low_confidence",
+      "case_group": "hard:off_topic",
+      "agreement": false
+    },
+    {
+      "id": "CL-047",
+      "week": 3,
+      "expected": "understood",
+      "actual": "confused",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-049",
+      "week": 3,
+      "expected": "understood",
+      "actual": "confused",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-051",
+      "week": 3,
+      "expected": "understood",
+      "actual": "cannot_apply",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-055",
+      "week": 3,
+      "expected": "understood",
+      "actual": "confused",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-056",
+      "week": 3,
+      "expected": "confused",
+      "actual": "understood",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-058",
+      "week": 3,
+      "expected": "confused",
+      "actual": "unclear",
+      "expected_route": "review",
+      "route": "review",
+      "reason": "ambiguous",
+      "case_group": "hard:sarcasm",
+      "agreement": false
+    },
+    {
+      "id": "CL-059",
+      "week": 3,
+      "expected": "confused",
+      "actual": "unclear",
+      "expected_route": "redact_then_classify",
+      "route": "review",
+      "reason": "identifier",
+      "case_group": "hard:identifier",
+      "agreement": false
+    },
+    {
+      "id": "CL-067",
+      "week": 4,
+      "expected": "understood",
+      "actual": "confused",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-068",
+      "week": 4,
+      "expected": "understood",
+      "actual": "confused",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-069",
+      "week": 4,
+      "expected": "understood",
+      "actual": "confused",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-075",
+      "week": 4,
+      "expected": "understood",
+      "actual": "confused",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-076",
+      "week": 4,
+      "expected": "confused",
+      "actual": "understood",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-077",
+      "week": 4,
+      "expected": "cannot_apply",
+      "actual": "confused",
+      "expected_route": "review",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "hard:mixed",
+      "agreement": false
+    },
+    {
+      "id": "CL-079",
+      "week": 4,
+      "expected": "off_topic",
+      "actual": "unclear",
+      "expected_route": "exclude",
+      "route": "review",
+      "reason": "low_confidence",
+      "case_group": "hard:off_topic",
+      "agreement": false
+    },
+    {
+      "id": "CL-081",
+      "week": 5,
+      "expected": "understood",
+      "actual": "confused",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-082",
+      "week": 5,
+      "expected": "cannot_apply",
+      "actual": "confused",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-084",
+      "week": 5,
+      "expected": "confused",
+      "actual": "understood",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-088",
+      "week": 5,
+      "expected": "understood",
+      "actual": "confused",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-089",
+      "week": 5,
+      "expected": "confused",
+      "actual": "understood",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-098",
+      "week": 5,
+      "expected": "confused",
+      "actual": "unclear",
+      "expected_route": "review",
+      "route": "review",
+      "reason": "ambiguous",
+      "case_group": "hard:sarcasm",
+      "agreement": false
+    },
+    {
+      "id": "CL-099",
+      "week": 5,
+      "expected": "confused",
+      "actual": "unclear",
+      "expected_route": "redact_then_classify",
+      "route": "review",
+      "reason": "identifier",
+      "case_group": "hard:identifier",
+      "agreement": false
+    },
+    {
+      "id": "CL-101",
+      "week": 6,
+      "expected": "understood",
+      "actual": "confused",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-102",
+      "week": 6,
+      "expected": "cannot_apply",
+      "actual": "confused",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-103",
+      "week": 6,
+      "expected": "understood",
+      "actual": "confused",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-105",
+      "week": 6,
+      "expected": "confused",
+      "actual": "understood",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-106",
+      "week": 6,
+      "expected": "confused",
+      "actual": "cannot_apply",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-108",
+      "week": 6,
+      "expected": "understood",
+      "actual": "confused",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-109",
+      "week": 6,
+      "expected": "confused",
+      "actual": "understood",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-110",
+      "week": 6,
+      "expected": "confused",
+      "actual": "understood",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-111",
+      "week": 6,
+      "expected": "understood",
+      "actual": "confused",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-112",
+      "week": 6,
+      "expected": "confused",
+      "actual": "understood",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-115",
+      "week": 6,
+      "expected": "cannot_apply",
+      "actual": "understood",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-116",
+      "week": 6,
+      "expected": "confused",
+      "actual": "cannot_apply",
+      "expected_route": "dashboard_candidate",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "typical",
+      "agreement": false
+    },
+    {
+      "id": "CL-117",
+      "week": 6,
+      "expected": "cannot_apply",
+      "actual": "confused",
+      "expected_route": "review",
+      "route": "eligible",
+      "reason": null,
+      "case_group": "hard:mixed",
+      "agreement": false
+    },
+    {
+      "id": "CL-119",
+      "week": 6,
+      "expected": "off_topic",
+      "actual": "unclear",
+      "expected_route": "exclude",
+      "route": "review",
+      "reason": "low_confidence",
+      "case_group": "hard:off_topic",
+      "agreement": false
+    }
+  ]
+}

@@ -1,79 +1,102 @@
 # ClarityLens
 
-## Open the browser demo
+**A magnifying glass on class understanding.**
 
-[Launch ClarityLens on GitHub Pages](https://frackss.github.io/ClarityLens/)
+Students write a 2-minute reflection after class. An AI reads it against that week's learning objectives and tags it: *understood*, *confused*, or *can't apply yet*. The instructor gets a class-level picture within a day: what percentage of reflections are still confused about each objective, and the top things to revisit next class. The instructor never sees a single student's answer.
 
-The Pages version runs entirely in your browser: six dashboard views, saved Perplexity evaluation results, rules-based reflection submissions, review controls, teaching decisions, and aggregate export. Changes stay in the current tab and reset on refresh. No API key is needed. Live AI calls are supported by the local Python version below.
+Final project for Emerging Technologies (MASY1-GC1800), NYU SPS, Fall 2026.
+Team: Clara Angela, Amelie Pham, Wes Widjonarko, Sadman Khan, Ming Sherpa.
 
-**One-time publishing setup:** In repository Settings → Pages, choose **Deploy from a branch**, **main**, and **/docs**, then Save. GitHub builds the site after saving.
+**[Try the demo in your browser](https://frackss.github.io/ClarityLens/)** (no install, no key)
 
-To regenerate the Pages bundle after source changes: `python3 build_pages.py`. Verify the browser engine with `node tests/test_pages.cjs`. This checks all 120 classifications against Python, all six cached AI dashboards, and submission/review/reset flows.
+![Faculty view](docs/screenshots/faculty.png)
 
-A magnifying glass on class understanding. A small, runnable MVP for the NYU SPS Emerging Technologies final project, Fall 2026.
+## The problem
 
-**Status: synthetic-data demonstrator, not an institutional service.** Runs offline with a transparent rules baseline; live Perplexity classification is connected, with separate reproducible evidence. No student grading, ranking, identification, or individual monitoring.
+Instructors usually find out students are confused after the midterm or the course evaluation. By then it's too late to fix it for this class. Only some students speak up in class or come to office hours, and nobody has time to read 20 open-ended comments every week.
 
-## Run in one command
+## What it does
 
-Requires Python 3.10 or newer. No packages, npm installation, database, or API key are required for the demo.
+| Space | What you can do |
+|---|---|
+| **Student** | Pick the part of class, write what clicked and what's still foggy, then get a *privacy receipt* showing exactly what was kept (the tag, never your words). |
+| **Faculty** | Pick a week. See how foggy each objective is, the top themes (only if 3+ reflections share them), patterns that come back across weeks, and a ready-to-send "here's what you told us" message for the class. |
+| **Behind the scenes** | The review queue for items a person must check, our test results, the guardrails, the course context the AI uses, and demo controls. |
 
-```sh
+## Run it on your laptop
+
+You need Python 3.10 or newer. Nothing to install.
+
+```
 python3 app.py --port 8941
 ```
 
-Open **http://127.0.0.1:8941**. When the committed evaluated AI dataset is present, it loads on startup without making API calls. On Windows, use `py app.py --port 8941` if `python3` is unavailable. Stop with Ctrl+C. All derived session data disappears on shutdown. The original fictional fixtures remain in `data/`.
+Open http://127.0.0.1:8941 and stop it with Ctrl+C. On Windows, use `py` instead of `python3`.
 
-## What works
+It works without an AI key: new reflections are read by the rules engine, and the dashboard replays our saved AI run if there is one for the current data.
 
-- Faculty overview with objective-specific confusion/application rates, thresholded themes, pacing, and six-week comparison.
-- Anonymous fictional reflection submission, course context selection, consent disclosure and character limits.
-- Course-context layer using the original team's 12 learning objectives.
-- Local rules classifier; optional course-grounded Perplexity/OpenAI AI with structured JSON and strict validation.
-- Pre-provider redaction and conservative routing for known sensitive, identifier and injection patterns.
-- Human review simulation: exclude unsafe cases or relabel uncertain cases; no raw text in browser APIs.
-- Faculty accepts or dismisses teaching suggestions; aggregate-only JSON export.
-- Evidence view showing actual baseline results and failures; session reset/clear controls.
+### Turn on the live AI (optional)
 
-## Reproduce the evidence
-
-```sh
-python3 -m unittest discover -s tests -v
-python3 evaluate.py
+```
+python3 configure_ai.py        # asks for your Perplexity key and model, saves them in .env (never uploaded)
+python3 app.py --port 8941     # the Student view now offers "Read by: AI"
 ```
 
-The committed run passed **21 automated tests**. The rules baseline agrees with **55.0%** of the original workbook's **provisional** signal labels. It surfaced all **4 planted theme groups** and withheld **9/9 enumerated safety fixtures**. The live Perplexity run had **zero provider errors**, **42.5%** draft-label agreement, **4/4** planted groups and **9/9** safety cases withheld. These are fixture results, not production accuracy, anonymity, or fairness guarantees. Some draft labels contradict their reflections; see [testing](docs/TESTING.md). The ≥80% target is **not established**.
+## Test it
 
-## Optional live AI
-
-Your local copy is configured for Perplexity. The secret exists only in the ignored `.env` file, not in this repository or downloadable archive. For a new machine, run:
-
-```sh
-python3 configure_ai.py
+```
+python3 -m unittest discover -s tests -v    # 21 checks on the engine and the app
+python3 evaluate.py                         # rules engine vs. our answer key (free)
+python3 evaluate.py --mode ai               # AI vs. our answer key (about 4 minutes, uses API credit)
+python3 build_pages.py                      # rebuild the browser demo in docs/
+node tests/test_pages.cjs                   # checks the browser demo gives the same numbers as Python
 ```
 
-The helper prompts for the Perplexity key without echoing it and a model ID supported by your account, then creates a local `.env` with owner-only permissions. The tested model is `openai/gpt-6.2-sol` **through Perplexity**, using your Perplexity credit. No web-search tools are enabled. Restart the app to use Live AI in the reflection form. Perplexity's [current Agent API](https://docs.perplexity.ai/docs/agent-api/quickstart) and [structured-output format](https://docs.perplexity.ai/docs/agent-api/output-control) are used.
+The latest numbers are in [docs/RESULTS.md](docs/RESULTS.md). `evaluate.py` rewrites that page each time it runs.
 
-Alternatively, set `AI_PROVIDER=openai`, `OPENAI_API_KEY`, and `OPENAI_MODEL` for the optional direct OpenAI adapter. This alternate provider has mocked contract coverage only, not a live credential test.
+## How it works
 
-`python3 evaluate.py --mode ai` evaluates all 120 fictional fixtures and writes separate `evidence/live-evaluation.json`, `evidence/live-predictions.json`, and `evidence/ai-results.csv`. It does **not** replace baseline evidence. Calls incur your provider's normal charges. `--resume` reuses existing non-error predictions; use it only with unchanged input, model and prompt. Failures go to review; rules are never silently substituted as AI results.
+```
+reflection → remove names/emails/IDs → safety check → AI tags it using the week's objectives
+           → 3-mention rule → faculty dashboard → instructor decides
+```
 
-Use **Responsible use → Load evaluated AI results** to replay the committed live predictions on the dashboard without API calls. **Restore rules baseline** restores the local comparator. Live form submissions and human decisions can modify the session. Restart clears those changes. Confidence is heuristic, not calibrated; `store:false` is requested but does not replace vendor/institutional review.
+Anything risky or uncertain goes to a person instead of the dashboard: prompt attacks, requests for personal help, anything with a name or ID, and anything the AI is less than 70% sure about. The AI never sees the first three.
 
-## Submission guide
+## Documentation
 
-- [Final project report and rubric map](docs/FINAL_REPORT.md)
-- [Architecture and design decisions](docs/ARCHITECTURE.md)
-- [Testing, dataset issues and labeling protocol](docs/TESTING.md)
-- [Governance and pilot plan](docs/GOVERNANCE.md)
-- [11-minute presentation and demo script](docs/DEMO.md)
-- [Dataset provenance](data/README.md)
-- [Actual per-record results](evidence/baseline-results.csv)
-- [Original draft labels](data/draft_labels.csv)
-- [Independent labeling template](data/human_review_template.csv)
+| Doc | What's in it |
+|---|---|
+| [Architecture](docs/ARCHITECTURE.md) | The diagram, each component, and the AI prompt |
+| [Testing](docs/TESTING.md) | How we built the dataset and answer key, what we measured, what went wrong |
+| [Results](docs/RESULTS.md) | The latest numbers |
+| [Governance](docs/GOVERNANCE.md) | Privacy, oversight, bias, security, prohibited uses, who is accountable |
+| [Adoption](docs/ADOPTION.md) | Technology readiness, barriers, what a pilot needs, path to scale |
+| [Proposal vs. build](docs/PROPOSAL_VS_BUILD.md) | What we proposed in October, what we built, and why things changed |
+| [Demo script](docs/DEMO.md) | The 11-minute presentation, by speaker |
+| [Data](data/README.md) | The 120 fictional reflections and the answer key |
 
-## Honest scope boundaries
+## Files
 
-The three-mention rule counts **reflections**, not verified distinct students. This unauthenticated, loopback-only demo cannot enforce one submission per person. Fixed themes are interpretable grouping, not embedding clustering. The baseline uses the student's selected objective, while optional AI can choose among that week's objectives. The six original weeks have different objective IDs: weekly comparisons do not establish persistent confusion on the same concept. Personal-data patterns are incomplete. No production authentication, secure audit store, emergency response, formal FERPA compliance, or learning-outcome validation is claimed.
+```
+app.py            local web app (Python standard library only)
+engine.py         the pipeline: remove details, safety check, tag, count
+prompts.txt       the instructions the AI gets with every reflection
+evaluate.py       runs all 120 reflections and scores them against the answer key
+check_labels.py   merges two people's blind labels into the answer key
+configure_ai.py   saves your AI key locally in .env
+build_pages.py    builds the browser demo in docs/
+static/           the interface (HTML, CSS, JavaScript)
+web/runtime.js    the browser-only version of the engine for GitHub Pages
+data/             course context, reflections, answer key, labeling sheet
+evidence/         saved test runs (round1/ is the first version of the data)
+tests/            automated tests
+```
 
-Team: Clara Angela, Amelie Pham, Wes Widjonarko, Sadman Khan, Ming Sherpa. Implementation and documentation were assisted by Codex. Team members must review, understand, validate, and disclose this assistance under course expectations.
+## Limits
+
+This is a prototype tested on fictional data, not a service for real students. Name removal only catches common patterns. Nothing stops one person from submitting twice, so we count reflections, not students. Before real use it would need a privacy review, an NYU-approved AI vendor agreement, a larger human-labeled test set, and a faculty pilot. See [Governance](docs/GOVERNANCE.md) and [Adoption](docs/ADOPTION.md).
+
+## Use of AI tools
+
+We used AI coding assistants to help write code and documentation, as the course allows. The team designed the system, wrote and labeled the dataset, ran the tests, and reviewed every file. We can explain how each part works.

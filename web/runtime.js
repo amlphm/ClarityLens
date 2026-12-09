@@ -2,7 +2,7 @@
 // Browser-only session: no API requests, storage, analytics, or embedded credentials.
 function createDemo(bundle) {
  const copy=x=>JSON.parse(JSON.stringify(x));
- let rows=copy(bundle.live), actions=[];
+ let rows=copy(bundle.live||bundle.baseline), actions=[];
  const context=bundle.context;
  const themes=['concept distinction','concept to prototype','market reinforcement','application practice','additional explanation','pacing','none'];
  function classify(text,objective,week,mode='baseline') {
@@ -40,21 +40,23 @@ function createDemo(bundle) {
  }
  // Python round uses ties-to-even; retain parity with the evaluated backend.
  function rounded(n){const floor=Math.floor(n);return n-floor===0.5?(floor%2?floor+1:floor):Math.round(n);}
+ // Same 3-mention rule as engine.py: a rate needs 3+ eligible reflections; a theme needs 3+ mentions.
  function aggregate(source,week){
   const selected=source.filter(r=>r.week===Number(week)), eligible=selected.filter(r=>r.route==='eligible');
+  const rate=(k,n)=>n>=3?rounded(100*k/n):null, hard=r=>['confused','cannot_apply'].includes(r.signal);
   const objectives=context.filter(c=>Number(c.week)===Number(week)).map(c=>{
    const group=eligible.filter(r=>r.objective===c.objective_id), n=group.length;
-   const safe=k=>n>=3&&(k===0||k>=3)&&(n-k===0||n-k>=3)?rounded(100*k/n):null;
-   return {...c,n:n>=3?n:null,confusion_rate:safe(group.filter(r=>['confused','cannot_apply'].includes(r.signal)).length),application_rate:safe(group.filter(r=>r.signal==='cannot_apply').length)};
+   return {...c,n:n>=3?n:null,confusion_rate:rate(group.filter(hard).length,n),application_rate:rate(group.filter(r=>r.signal==='cannot_apply').length,n)};
   });
   const counts=new Map();for(const r of eligible)if(r.theme!=='none')counts.set(r.theme,(counts.get(r.theme)||0)+1);
   const pacing=eligible.filter(r=>r.pacing).length;
-  return {week:Number(week),objectives,themes:[...counts].filter(([,n])=>n>=3).sort((a,b)=>b[1]-a[1]).map(([theme,count])=>({theme,count})),eligible:eligible.length>=3?eligible.length:null,pacing:pacing>=3?pacing:null,threshold:3,engines:[...new Set(selected.map(r=>r.engine))].sort()};
+  const ordered=[...counts].sort((a,b)=>b[1]-a[1]);
+  return {week:Number(week),objectives,themes:ordered.filter(([,n])=>n>=3).map(([theme,count])=>({theme,count})),hidden_themes:ordered.filter(([,n])=>n<3).reduce((s,[,n])=>s+n,0),eligible:eligible.length>=3?eligible.length:null,confusion_rate:rate(eligible.filter(hard).length,eligible.length),held_for_review:selected.filter(r=>r.route==='review').length,pacing:pacing>=3?pacing:null,threshold:3,engines:[...new Set(selected.map(r=>r.engine))].sort()};
  }
  async function api(path,p={}){
   const u=new URL(path,'https://demo.invalid'),week=Number(u.searchParams.get('week')||1);
   switch(u.pathname){
-   case '/api/bootstrap':return {context:copy(context),csrf:'browser-only',live_available:false,provider:'Perplexity (saved evaluation)',live_dataset:true};
+   case '/api/bootstrap':return {context:copy(context),csrf:'browser-only',live_available:false,provider:bundle.provider||'Perplexity',live_dataset:!!bundle.live,banner:bundle.banner};
    case '/api/dashboard':if(!Number.isInteger(week)||week<1||week>6)throw Error('Invalid week');return {dashboard:aggregate(rows,week),trends:[1,2,3,4,5,6].map(w=>aggregate(rows,w)),actions:copy(actions.filter(a=>a.week===week))};
    case '/api/evidence':return copy(bundle.evidence);
    case '/api/review':
@@ -69,12 +71,12 @@ function createDemo(bundle) {
    case '/api/reflect':
     if(p.consent!==true)throw Error('Confirm synthetic-data disclosure.');
     if(rows.length>=500)throw Error('Demo capacity reached. Reset the demo.');
-    {const result=classify(p.text,p.objective,p.week,p.mode);rows.push({...result,id:crypto.randomUUID(),synthetic:true});return {route:result.route,reason:result.reason,engine:result.engine,message:'Reflection processed in this browser. Open the faculty overview to see eligible aggregate changes.'};}
+    {const result=classify(p.text,p.objective,p.week,p.mode);rows.push({...result,id:crypto.randomUUID(),synthetic:true});const {route,reason,engine,signal,theme,objective,week}=result;return {route,reason,engine,signal,theme,objective,week};}
    case '/api/action':
     if(!Number.isInteger(p.week)||p.week<1||p.week>6||!themes.includes(p.theme)||!['plan','dismiss'].includes(p.decision))throw Error('Invalid action');
     actions=actions.filter(a=>!(a.week===p.week&&a.theme===p.theme));actions.push({week:p.week,theme:p.theme,decision:p.decision});return {ok:true};
    case '/api/reset':rows=copy(bundle.baseline);actions=[];return {ok:true};
-   case '/api/load-live':rows=copy(bundle.live);actions=[];return {ok:true};
+   case '/api/load-live':if(!bundle.live)throw Error('No saved AI run for the current data yet.');rows=copy(bundle.live);actions=[];return {ok:true};
    case '/api/clear':rows=[];actions=[];return {ok:true};
    default:throw Error('Unknown demo action');
   }

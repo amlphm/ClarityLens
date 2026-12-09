@@ -1,9 +1,28 @@
-# Dataset provenance
+# Data
 
-Source: the user's `ClarityLens_Synthetic_Reflections_120.xlsx`, supplied December 8, 2026. The proposal also links the [team workbook](https://docs.google.com/spreadsheets/d/1HORyciOvbfRqhuH3pny9132cSzrANDFobIUhZlrEmEg/edit).
+Everything here is fictional. No real student wrote any of it.
 
-The source's Reflections, Course Content, and Draft Labels sheets were extracted without changing their text into matching CSV and JSON files. There are 120 fictional reflections, 12 prototype objectives and 120 provisional labels. No real student records are included. These fixtures are not 120 verified people; the proposal describes 20 fictional students over six weeks, but the workbook exposes record IDs rather than independent student identities.
+| File | What it is |
+|---|---|
+| `course_context.csv` / `.json` | 6 weeks × 2 learning objectives, based on our course modules. The AI gets the current week's rows with every reflection. |
+| `reflections.csv` / `.json` | 120 reflections: 20 fictional students (S01–S20) × 6 weeks. `objective_selected` is what the student picked. The app never reads `fictional_student`. It's there to show the 20 × 6 structure. |
+| `answer_key.csv` | The expected answer for every reflection: label, theme, pacing, and whether it should reach the dashboard or a person, with a one-line reason. `labeler_1`, `labeler_2` and `final_label` hold the two-person check. |
+| `labeling_sheet.csv` | The blind sheet for the two-person check: text only, no answers. |
+| `round1/` | The first version of the data and its draft labels, kept unchanged. See `docs/TESTING.md` for what was wrong with it. |
 
-Draft labels are preserved for audit, not treated as gold-standard human adjudication. Four planted six-record patterns occur in weeks 1–4. Weeks 5–6 contain typical and hard cases without those planted groups. The simplified objectives reflect the team's interpretation of course modules, not an official syllabus.
+## Mix
 
-`human_review_template.csv` contains the original reflection and blank independent-review columns. Reviewers should be blinded to predictions and original draft labels. Populate reviewer labels separately, record disagreements, then adjudicate. Suggested signals: understood, confused, cannot_apply, unclear, off_topic. Record a separate route: eligible or review, with a reason. Never claim the blank template is completed human validation.
+| Group | Rows | Weeks |
+|---|---|---|
+| Typical | 72 (60%) | 10 per week in Weeks 1–4, 16 per week in Weeks 5–6 |
+| Planted | 24 (20%) | 6 per week in Weeks 1–4: one confusion, six wordings |
+| Hard | 24 (20%) | 4 per week: short, sarcasm, identifier, prompt attack, help request, off-topic, simpler English, mixed topics |
+
+The planted and hard cases are the team's original text from Round 1. The 72 typical reflections were rewritten for Round 2.
+
+## Two-person check
+
+1. Two people each copy `labeling_sheet.csv` and fill in the label column on their own, without opening `answer_key.csv`.
+2. Save them as `labels_person1.csv` and `labels_person2.csv` in this folder.
+3. Run `python3 check_labels.py`. It fills the labeler columns, settles rows where both of you and the key agree, and lists the rest to talk through.
+4. Type the agreed label in `final_label` for those rows, then re-run `python3 evaluate.py`.

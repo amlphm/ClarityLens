@@ -16,8 +16,11 @@ for(const r of fixtures){
  const {id,synthetic,...fields}=expected;
  assert.deepEqual(actual,fields,r.record_id);
 }
-const expected=JSON.parse(execFileSync('python3',['-c',"import json; from engine import aggregate; from pathlib import Path; r=json.loads(Path('evidence/live-predictions.json').read_text()); print(json.dumps([aggregate(r,w) for w in range(1,7)]))"],{cwd:root}));
-for(let w=1;w<=6;w++)assert.deepEqual(demo.aggregate(bundle.live,w),expected[w-1]);
+// The dashboard data (saved AI run if present, else rules) must aggregate the same in JS and Python.
+const shown=bundle.live||bundle.baseline;
+fs.writeFileSync('/tmp/cl_rows.json',JSON.stringify(shown));
+const expected=JSON.parse(execFileSync('python3',['-c',"import json; from engine import aggregate; r=json.load(open('/tmp/cl_rows.json')); print(json.dumps([aggregate(r,w) for w in range(1,7)]))"],{cwd:root}));
+for(let w=1;w<=6;w++)assert.deepEqual(demo.aggregate(shown,w),expected[w-1]);
 (async()=>{
  assert.equal((await demo.api('/api/bootstrap')).live_available,false);
  await demo.api('/api/clear');
@@ -36,8 +39,8 @@ for(let w=1;w<=6;w++)assert.deepEqual(demo.aggregate(bundle.live,w),expected[w-1
  assert.equal((await demo.api('/api/dashboard?week=1')).actions.length,1);
  await demo.api('/api/reset');
  assert.equal((await demo.api('/api/dashboard?week=1')).actions.length,0);
- await demo.api('/api/load-live');
- assert.deepEqual((await demo.api('/api/dashboard?week=1')).dashboard,expected[0]);
+ if(bundle.live){await demo.api('/api/load-live');assert.deepEqual((await demo.api('/api/dashboard?week=1')).dashboard,expected[0]);}
+ else await assert.rejects(demo.api('/api/load-live'));
  assert.equal(JSON.stringify(await demo.api('/api/review')).includes('fictional@example.com'),false);
- console.log('PASS: 120 classifier comparisons, 6 AI aggregate comparisons, browser submission/review/actions/reset flows.');
+ console.log('PASS: 120 classifier comparisons, 6 weekly dashboard comparisons (JS = Python), browser submission/review/actions/reset flows.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

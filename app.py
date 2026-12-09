@@ -12,8 +12,27 @@ ACTIONS=[]
 def seed():
     data=json.loads((ROOT/'data/reflections.json').read_text())
     return [{**classify(r['reflection_text'],r['objective_selected'],r['week']), 'id':r['record_id'],'synthetic':True} for r in data]
-cached=ROOT/'evidence/live-predictions.json'
-ROWS.extend(json.loads(cached.read_text()) if cached.exists() else seed())
+def live_rows():
+    """Saved AI answers, only if they were made on the current dataset."""
+    preds,meta=ROOT/'evidence/live-predictions.json',ROOT/'evidence/live-evaluation.json'
+    if not (preds.exists() and meta.exists()):return None
+    from evaluate import data_hash
+    if json.loads(meta.read_text()).get('data_version')!=data_hash():return None
+    return json.loads(preds.read_text())
+ROWS.extend(live_rows() or seed())
+
+def receipt(result):
+    """What the student sees after sending: the tag we kept, never their words."""
+    return {k:result[k] for k in ['route','reason','engine','signal','theme','objective','week']}
+
+def evidence():
+    p=ROOT/'evidence/evaluation.json'
+    data=json.loads(p.read_text()) if p.exists() else {'error':'Run python3 evaluate.py'}
+    live=ROOT/'evidence/live-evaluation.json'
+    if live.exists():data['live']=json.loads(live.read_text())
+    r1=ROOT/'evidence/round1'
+    if r1.exists():data['round1']={'ai_agreement':json.loads((r1/'live-evaluation.json').read_text())['signal_agreement'],'rules_agreement':json.loads((r1/'baseline-evaluation.json').read_text())['signal_agreement']}
+    return data
 
 def snapshot(week):
     with LOCK:
@@ -31,7 +50,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.trusted():return self.respond({'error':'Local access only'},403)
         url=urlparse(self.path)
-        if url.path=='/api/bootstrap':return self.respond({'context':CONTEXT,'csrf':CSRF,'live_available':bool(provider_config()[1] and provider_config()[2]),'provider':provider_config()[0],'live_dataset':(ROOT/'evidence/live-predictions.json').exists()})
+        if url.path=='/api/bootstrap':return self.respond({'context':CONTEXT,'csrf':CSRF,'live_available':bool(provider_config()[1] and provider_config()[2]),'provider':provider_config()[0],'live_dataset':live_rows() is not None,'banner':''})
         if url.path=='/api/dashboard':
             try: week=int(parse_qs(url.query).get('week',['1'])[0]);assert 1<=week<=6
             except (ValueError,AssertionError):return self.respond({'error':'Invalid week'},400)
@@ -40,11 +59,7 @@ class Handler(BaseHTTPRequestHandler):
             # This entire program is a localhost synthetic-only demonstration, not RBAC.
             with LOCK:return self.respond({'items':[r for r in ROWS if r['route']=='review']})
         if url.path=='/api/evidence':
-            p=ROOT/'evidence/evaluation.json'
-            data=json.loads(p.read_text()) if p.exists() else {'error':'Run python3 evaluate.py'}
-            live=ROOT/'evidence/live-evaluation.json'
-            if live.exists():data['live']=json.loads(live.read_text())
-            return self.respond(data)
+            return self.respond(evidence())
         files={'/':'index.html','/style.css':'style.css','/app.js':'app.js'}
         if url.path in files:
             p=ROOT/'static'/files[url.path]
@@ -67,7 +82,7 @@ class Handler(BaseHTTPRequestHandler):
                     if len(ROWS)>=500:raise ValueError('Demo capacity reached. Reset the demo.')
                     ROWS.append({**result,'id':secrets.token_hex(6),'synthetic':True})
                 # Raw text is never persisted or returned.
-                return self.respond({'message':'Reflection processed. Refresh the faculty overview to see eligible aggregate changes.','route':result['route'],'reason':result['reason'],'engine':result['engine']})
+                return self.respond(receipt(result))
             if self.path=='/api/review':
                 with LOCK:
                     row=next((r for r in ROWS if r['id']==p.get('id') and r['route']=='review'),None)
@@ -87,10 +102,8 @@ class Handler(BaseHTTPRequestHandler):
                     ACTIONS.append({'week':week,'theme':p['theme'],'decision':p['decision']})
                 return self.respond({'ok':True})
             if self.path=='/api/load-live':
-                path=ROOT/'evidence/live-predictions.json'
-                if not path.exists():raise ValueError('Run the live evaluation first.')
-                fresh=json.loads(path.read_text())
-                if len(fresh)!=120:raise ValueError('Incomplete live evaluation')
+                fresh=live_rows()
+                if not fresh or len(fresh)!=120:raise ValueError('No saved AI run for the current data yet. Run: python3 evaluate.py --mode ai')
                 with LOCK:ROWS[:]=fresh;ACTIONS.clear()
                 return self.respond({'ok':True})
             if self.path=='/api/reset':

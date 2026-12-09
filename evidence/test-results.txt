@@ -11,22 +11,16 @@ test_provider_failure_closed (test_engine.EngineTests.test_provider_failure_clos
 test_review_excluded_denominator (test_engine.EngineTests.test_review_excluded_denominator) ... ok
 test_schema_rejects_invalid (test_engine.EngineTests.test_schema_rejects_invalid) ... ok
 test_sensitive_never_calls_provider (test_engine.EngineTests.test_sensitive_never_calls_provider) ... ok
-test_threshold_and_complement (test_engine.EngineTests.test_threshold_and_complement) ... ok
+test_three_mention_rule (test_engine.EngineTests.test_three_mention_rule) ... ok
 test_unrecognized_names_known_limit (test_engine.EngineTests.test_unrecognized_names_known_limit) ... ok
-test_consent (test_engine.HTTPTests.test_consent) ... /opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 400: 'Bad Request'>
-  _warnings.warn(self.warn_message, ResourceWarning)
-ok
-test_csrf (test_engine.HTTPTests.test_csrf) ... /opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 403: 'Forbidden'>
-  _warnings.warn(self.warn_message, ResourceWarning)
-ok
+test_consent (test_engine.HTTPTests.test_consent) ... ok
+test_csrf (test_engine.HTTPTests.test_csrf) ... ok
 test_end_to_end (test_engine.HTTPTests.test_end_to_end) ... ok
 test_reset_clear (test_engine.HTTPTests.test_reset_clear) ... ok
 test_review_cannot_publish_sensitive (test_engine.HTTPTests.test_review_cannot_publish_sensitive) ... ok
-test_static_allowlist (test_engine.HTTPTests.test_static_allowlist) ... /opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 404: 'Not Found'>
-  _warnings.warn(self.warn_message, ResourceWarning)
-ok
+test_static_allowlist (test_engine.HTTPTests.test_static_allowlist) ... ok
 
 ----------------------------------------------------------------------
-Ran 21 tests in 0.542s
+Ran 21 tests in 0.033s
 
 OK

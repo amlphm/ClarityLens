@@ -122,17 +122,26 @@ def classify(text, objective, week, mode='baseline'):
     return {**result,'week':int(week),'route':'review' if reason else 'eligible','reason':reason,'engine':mode}
 
 def aggregate(rows, week=None):
+    """Turn labeled reflections into class-level numbers.
+    The 3-mention rule from our proposal: a percentage is shown only when at
+    least 3 eligible reflections are about that objective, and a theme is
+    shown only when at least 3 reflections mention it."""
     rows=[r for r in rows if week is None or r['week']==int(week)]
     eligible=[r for r in rows if r['route']=='eligible']
+    def rate(k,n):return round(100*k/n) if n>=3 else None
     objectives=[]
     for c in CONTEXT:
         if week is not None and int(c['week'])!=int(week):continue
         group=[r for r in eligible if r['objective']==c['objective_id']]
-        n=len(group); difficult=sum(r['signal'] in ['confused','cannot_apply'] for r in group); apply=sum(r['signal']=='cannot_apply' for r in group)
-        # Suppress small denominators AND small numerator/complement cells.
-        def safe_rate(k):return round(100*k/n) if n>=3 and (k==0 or k>=3) and (n-k==0 or n-k>=3) else None
-        objectives.append({**c,'n':n if n>=3 else None,'confusion_rate':safe_rate(difficult),'application_rate':safe_rate(apply)})
+        n=len(group)
+        struggling=sum(r['signal'] in ['confused','cannot_apply'] for r in group)
+        cant_apply=sum(r['signal']=='cannot_apply' for r in group)
+        objectives.append({**c,'n':n if n>=3 else None,'confusion_rate':rate(struggling,n),'application_rate':rate(cant_apply,n)})
     themes=Counter(r['theme'] for r in eligible if r['theme']!='none')
-    safe=[{'theme':t,'count':n} for t,n in themes.most_common() if n>=3]
+    shown=[{'theme':t,'count':n} for t,n in themes.most_common() if n>=3]
     pacing=sum(r['pacing'] for r in eligible)
-    return {'week':week,'objectives':objectives,'themes':safe,'eligible':len(eligible) if len(eligible)>=3 else None,'pacing':pacing if pacing>=3 else None,'threshold':3,'engines':sorted(set(r['engine'] for r in rows if 'engine' in r))}
+    struggling=sum(r['signal'] in ['confused','cannot_apply'] for r in eligible)
+    return {'week':week,'objectives':objectives,'themes':shown,'hidden_themes':sum(n for t,n in themes.items() if n<3),
+            'eligible':len(eligible) if len(eligible)>=3 else None,'confusion_rate':rate(struggling,len(eligible)),
+            'held_for_review':sum(r['route']=='review' for r in rows),
+            'pacing':pacing if pacing>=3 else None,'threshold':3,'engines':sorted(set(r['engine'] for r in rows if 'engine' in r))}
