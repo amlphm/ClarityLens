@@ -2,7 +2,7 @@
 
 The order follows the professor's required sequence. Times are targets. Speak, don't read. The lines in quotes are a starting point; put them in your own words.
 
-**Before class:** open the [browser demo](https://frackss.github.io/ClarityLens/), or start `python3 app.py --port 8941` on the presenting laptop. In *Behind the scenes → Demo controls*, click **Show saved AI results**. Have [RESULTS.md](RESULTS.md) open in a second tab.
+**Before class:** open the [browser demo](https://amlphm.github.io/ClarityLens/), or start `python3 app.py --port 8941` on the presenting laptop. In *Behind the scenes → Demo controls*, click **Show saved AI results**. Have [RESULTS.md](RESULTS.md) open in a second tab.
 
 ---
 

@@ -20,10 +20,10 @@ reflections = json.loads((ROOT / 'data/reflections.json').read_text())
 baseline = [{**classify(r['reflection_text'], r['objective_selected'], r['week']), 'id': r['record_id'], 'synthetic': True} for r in reflections]
 live = live_rows()
 banner = ('<b>Browser demo.</b> The dashboard shows our saved AI run. Anything you type in the Student view is read by the rules engine in your browser. '
-          'Nothing leaves this tab, and refreshing resets it. <a href="https://github.com/Frackss/ClarityLens">Code and setup</a>')
+          'Nothing leaves this tab, and refreshing resets it. <a href="https://github.com/amlphm/ClarityLens">Code and setup</a>')
 if not live:
     banner = ('<b>Browser demo.</b> Showing the rules engine. The AI run for the updated data hasn\'t been added yet. '
-              'Refreshing resets everything. <a href="https://github.com/Frackss/ClarityLens">Code and setup</a>')
+              'Refreshing resets everything. <a href="https://github.com/amlphm/ClarityLens">Code and setup</a>')
 bundle = {'context': CONTEXT, 'baseline': baseline, 'live': live, 'evidence': evidence(), 'banner': banner, 'provider': 'Perplexity'}
 (assets / 'bundle.js').write_text('window.CLARITY_BUNDLE = ' + json.dumps(bundle, ensure_ascii=True) + ';\n')
 for src, dst in [('web/runtime.js', 'runtime.js'), ('static/style.css', 'style.css'), ('static/app.js', 'app.js')]:

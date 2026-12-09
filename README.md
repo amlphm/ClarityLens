@@ -7,7 +7,7 @@ Students write a 2-minute reflection after class. An AI reads it against that we
 Final project for Emerging Technologies (MASY1-GC1800), NYU SPS, Fall 2026.
 Team: Clara Angela, Amelie Pham, Wes Widjonarko, Sadman Khan, Ming Sherpa.
 
-**[Try the demo in your browser](https://frackss.github.io/ClarityLens/)** (no install, no key)
+**[Try the demo in your browser](https://amlphm.github.io/ClarityLens/)** (no install, no key)
 
 ![Faculty view](docs/screenshots/faculty.png)
 
