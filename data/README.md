@@ -8,6 +8,7 @@ Everything here is fictional. No real student wrote any of it.
 | `reflections.csv` / `.json` | 120 reflections: 20 fictional students (S01–S20) × 6 weeks. `objective_selected` is what the student picked. The app never reads `fictional_student`. It's there to show the 20 × 6 structure. |
 | `answer_key.csv` | The expected answer for every reflection: label, theme, pacing, and whether it should reach the dashboard or a person, with a one-line reason. `labeler_1`, `labeler_2` and `final_label` hold the two-person check. |
 | `labeling_sheet.csv` | The blind sheet for the two-person check: text only, no answers. |
+| `labels_person1.csv`, `labels_person2.csv` | The two teammates' completed sheets. They agreed on 114 of 120 (95%). |
 | `round1/` | The first version of the data and its draft labels, kept unchanged. See `docs/TESTING.md` for what was wrong with it. |
 
 ## Mix

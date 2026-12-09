@@ -73,7 +73,6 @@ Anything risky or uncertain goes to a person instead of the dashboard: prompt at
 | [Governance](docs/GOVERNANCE.md) | Privacy, oversight, bias, security, prohibited uses, who is accountable |
 | [Adoption](docs/ADOPTION.md) | Technology readiness, barriers, what a pilot needs, path to scale |
 | [Proposal vs. build](docs/PROPOSAL_VS_BUILD.md) | What we proposed in October, what we built, and why things changed |
-| [Demo script](docs/DEMO.md) | The 11-minute presentation, by speaker |
 | [Data](data/README.md) | The 120 fictional reflections and the answer key |
 
 ## Files

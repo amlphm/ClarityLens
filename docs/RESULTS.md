@@ -2,7 +2,7 @@
 
 This page is written by `evaluate.py` every time it runs. Do not edit it by hand.
 
-Data version `cfc64836154b6c39` · answer key: designed label (written with each reflection); two-person check pending.
+Data version `cfc64836154b6c39` · answer key: final_label after two-person review.
 
 | What we checked | AI | Rules engine | Target |
 |---|---|---|---|

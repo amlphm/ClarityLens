@@ -6,9 +6,9 @@
   "records": 120,
   "provider_errors": 0,
   "answer_key": {
-    "source": "designed label (written with each reflection); two-person check pending",
-    "two_person_rows": 0,
-    "labeler_agreement": null
+    "source": "final_label after two-person review",
+    "two_person_rows": 120,
+    "labeler_agreement": 95.0
   },
   "routing_accuracy": 85.8,
   "label_agreement": 98.8,
@@ -326,5 +326,6 @@
       "route_ok": false,
       "label_ok": ""
     }
-  ]
+  ],
+  "rescored_with_final_key_at": "2026-12-09T18:50:04+00:00"
 }

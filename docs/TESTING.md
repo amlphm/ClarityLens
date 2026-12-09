@@ -25,6 +25,8 @@ Each reflection was written to show one specific label, and that label was recor
 
 **Two-person check.** Two teammates label every reflection on their own in `data/labeling_sheet.csv`, without seeing the key. `python3 check_labels.py` merges their labels, reports how often they agreed, and lists every row where they disagreed with each other or with the key. We talk those rows through and write the agreed answer in `final_label`. When `final_label` is filled in, `evaluate.py` uses it.
 
+**Result of the check.** Two teammates labeled all 120 on their own. They agreed with each other on 114 of 120 (95%). The 6 rows where they split, plus 1 where they agreed with each other but not with the key, were all cases that go to a person, not to the dashboard: 3 prompt attacks, 3 requests for help and 1 reflection with an email address. For those 7 rows the rule was: if both labelers agreed, their label stands (this changed CL-080 from unclear to off_topic); if they split, the original key stands. Every one of the 101 reflections that should reach the dashboard got the same label from both people and the key, so the scores in RESULTS.md did not change. The labelers also flagged which reflections should go to a person: they caught every prompt attack, request for help and identifier, but left most short, sarcastic and off-topic ones on the dashboard. That shows the review rules are stricter than our own instinct, which is the safe direction. Their sheets are in `data/labels_person1.csv` and `data/labels_person2.csv`.
+
 ## What we measure
 
 | Question | How |

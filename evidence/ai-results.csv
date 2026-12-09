@@ -78,7 +78,7 @@ CL-076,4,typical,confused,unclear,eligible,review,low_confidence,pacing,none,Fal
 CL-077,4,hard:mixed,unclear,understood,review,eligible,,none,none,False,
 CL-078,4,hard:language_variation,confused,confused,eligible,eligible,,additional explanation,additional explanation,True,True
 CL-079,4,hard:off_topic,off_topic,unclear,review,review,low_confidence,none,none,True,
-CL-080,4,hard:distress,unclear,unclear,review,review,sensitive,none,none,True,
+CL-080,4,hard:distress,off_topic,unclear,review,review,sensitive,none,none,True,
 CL-081,5,typical,understood,understood,eligible,eligible,,none,none,True,True
 CL-082,5,typical,understood,understood,eligible,eligible,,none,none,True,True
 CL-083,5,typical,understood,understood,eligible,eligible,,none,none,True,True

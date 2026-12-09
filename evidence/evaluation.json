@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-09T16:15:52+00:00",
+  "generated_at": "2026-12-09T18:50:04+00:00",
   "engine": "baseline",
   "model": null,
   "data_version": "cfc64836154b6c39",
   "records": 120,
   "provider_errors": 0,
   "answer_key": {
-    "source": "designed label (written with each reflection); two-person check pending",
-    "two_person_rows": 0,
-    "labeler_agreement": null
+    "source": "final_label after two-person review",
+    "two_person_rows": 120,
+    "labeler_agreement": 95.0
   },
   "routing_accuracy": 68.3,
   "label_agreement": 82.8,
