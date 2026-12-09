@@ -1,86 +1,86 @@
 [
   {
-    "week": 1.0,
+    "week": 1,
     "module_topic": "Creative Destruction",
     "objective_id": "W1-O1",
     "prototype_learning_objective": "Explain how creative destruction changes industries",
-    "provenance": "Simplified project-team interpretation of Module 1"
+    "provenance": "Module 1: economic forces behind emerging technologies"
   },
   {
-    "week": 1.0,
+    "week": 1,
     "module_topic": "Creative Destruction",
     "objective_id": "W1-O2",
     "prototype_learning_objective": "Distinguish technological disruption from regular product improvement",
-    "provenance": "Simplified project-team interpretation of Module 1"
+    "provenance": "Module 1: opportunity or disruption"
   },
   {
-    "week": 2.0,
+    "week": 2,
     "module_topic": "The Creative Force",
     "objective_id": "W2-O1",
-    "prototype_learning_objective": "Explain how increasing returns can reinforce market leaders",
-    "provenance": "Simplified project-team interpretation of Module 2"
+    "prototype_learning_objective": "Explain how engineers and applied scientists each contribute to creating technology",
+    "provenance": "Module 2: who creates technology and why"
   },
   {
-    "week": 2.0,
+    "week": 2,
     "module_topic": "The Creative Force",
     "objective_id": "W2-O2",
-    "prototype_learning_objective": "Describe forces behind innovation and market growth",
-    "provenance": "Simplified project-team interpretation of Module 2"
+    "prototype_learning_objective": "Describe how experimentation turns a scientific observation into a working prototype",
+    "provenance": "Module 2: the creative process"
   },
   {
-    "week": 3.0,
+    "week": 3,
     "module_topic": "Technology Creation",
     "objective_id": "W3-O1",
-    "prototype_learning_objective": "Describe how an emerging technology matures",
-    "provenance": "Simplified project-team interpretation of Module 3"
+    "prototype_learning_objective": "Explain the shift from diminishing returns to increasing returns",
+    "provenance": "Module 3: Brian Arthur, new economic reality"
   },
   {
-    "week": 3.0,
+    "week": 3,
     "module_topic": "Technology Creation",
     "objective_id": "W3-O2",
-    "prototype_learning_objective": "Explain how a new concept develops into a workable prototype",
-    "provenance": "Simplified project-team interpretation of Module 3"
+    "prototype_learning_objective": "Place a technology on the arc of technology: emerging, developing, mature",
+    "provenance": "Module 3: the arc of technology"
   },
   {
-    "week": 4.0,
+    "week": 4,
     "module_topic": "Displacement of Concepts",
     "objective_id": "W4-O1",
-    "prototype_learning_objective": "Explain how technology can displace an existing mental model",
-    "provenance": "Simplified project-team interpretation of Module 4"
+    "prototype_learning_objective": "Explain how a new idea comes from reframing an old concept through metaphor",
+    "provenance": "Module 4: Sch\u00f6n, displacement of concepts"
   },
   {
-    "week": 4.0,
+    "week": 4,
     "module_topic": "Displacement of Concepts",
     "objective_id": "W4-O2",
-    "prototype_learning_objective": "Differentiate concept displacement from incremental refinement",
-    "provenance": "Simplified project-team interpretation of Module 4"
+    "prototype_learning_objective": "Apply Adopt-Transform-Apply to bring an idea from another industry",
+    "provenance": "Module 4: ATA (lift, shift, drop)"
   },
   {
-    "week": 5.0,
+    "week": 5,
     "module_topic": "Invention, Innovation and Entrepreneurship",
     "objective_id": "W5-O1",
-    "prototype_learning_objective": "Distinguish invention from innovation and commercialization",
-    "provenance": "Simplified project-team interpretation of Module 5"
+    "prototype_learning_objective": "Distinguish invention, innovation and entrepreneurship",
+    "provenance": "Module 5: definitions and distinctions"
   },
   {
-    "week": 5.0,
+    "week": 5,
     "module_topic": "Invention, Innovation and Entrepreneurship",
     "objective_id": "W5-O2",
-    "prototype_learning_objective": "Describe how entrepreneurship helps technology spread",
-    "provenance": "Simplified project-team interpretation of Module 5"
+    "prototype_learning_objective": "Explain how entrepreneurs turn an innovation into a business and a new industry",
+    "provenance": "Module 5: the arc of industry creation"
   },
   {
-    "week": 6.0,
+    "week": 6,
     "module_topic": "Diffusion of Emerging Technologies",
     "objective_id": "W6-O1",
-    "prototype_learning_objective": "Identify Rogers adopter categories and diffusion stages",
-    "provenance": "Simplified project-team interpretation of Module 6"
+    "prototype_learning_objective": "Identify Rogers' adopter categories and the five stages of adoption",
+    "provenance": "Module 6: Rogers, diffusion of innovations"
   },
   {
-    "week": 6.0,
+    "week": 6,
     "module_topic": "Diffusion of Emerging Technologies",
     "objective_id": "W6-O2",
-    "prototype_learning_objective": "Explain crossing the chasm and the five diffusion factors",
-    "provenance": "Simplified project-team interpretation of Module 6"
+    "prototype_learning_objective": "Explain crossing the chasm and Rogers' five factors",
+    "provenance": "Module 6: crossing the chasm"
   }
 ]

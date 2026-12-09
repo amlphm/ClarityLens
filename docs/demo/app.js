@@ -10,9 +10,9 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 
 /* Plain-language names for the fixed themes, plus a 5-minute fix for each. */
 const THEMES = {
-  'concept distinction':   ['Telling a big shift from a small improvement', 'Put one disruptive change and one ordinary upgrade side by side. Ask the class which is which, and why.'],
-  'concept to prototype':  ['Getting from an idea to a prototype', 'Walk one idea through its first experiment to something people can test.'],
-  'market reinforcement':  ['Why the market leader keeps winning', 'Trace how a small early lead grows, using one platform example everyone knows.'],
+  'concept distinction':   ['Telling two similar ideas apart', 'Put the two ideas side by side with one example each. Ask the class which is which, and why.'],
+  'concept to prototype':  ['Getting from an idea to a prototype', 'Walk one observation through its first experiment to something people can test, like the photoelectric effect to the solar cell.'],
+  'market reinforcement':  ['Why the leader keeps winning (increasing returns)', 'Trace how a small early lead grows, using one platform example everyone knows.'],
   'application practice':  ['Using the idea on a real case', 'Do one short company case together, then let pairs try a second one.'],
   'additional explanation':['Needs another explanation', 'Re-explain with a simpler example, then a one-question check.'],
   'pacing':                ['Wants more time on it', 'Open next class with a 5-minute recap and a pause for questions.'],
@@ -133,7 +133,7 @@ async function faculty() {
   </section>
 
   ${stuck.length ? `<section class="section card stuck"><div class="kicker">Still stuck across weeks</div>
-    ${stuck.map(s => `<p><strong>${esc(themeName(s.theme))}</strong> came up again in Weeks ${s.weeks.join(' and ')}. The topics are different, but students struggle with the same kind of thinking.</p>`).join('')}
+    ${stuck.map(s => `<p><strong>${esc(themeName(s.theme))}</strong> came up again in Weeks ${s.weeks.join(' and ')}. The topics are different, but students struggle with the same kind of thinking: telling close ideas apart.</p>`).join('')}
   </section>` : ''}
 
   <section class="section card loop">

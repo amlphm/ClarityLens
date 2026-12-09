@@ -1,13 +1,13 @@
 week,module_topic,objective_id,prototype_learning_objective,provenance
-1.0,Creative Destruction,W1-O1,Explain how creative destruction changes industries,Simplified project-team interpretation of Module 1
-1.0,Creative Destruction,W1-O2,Distinguish technological disruption from regular product improvement,Simplified project-team interpretation of Module 1
-2.0,The Creative Force,W2-O1,Explain how increasing returns can reinforce market leaders,Simplified project-team interpretation of Module 2
-2.0,The Creative Force,W2-O2,Describe forces behind innovation and market growth,Simplified project-team interpretation of Module 2
-3.0,Technology Creation,W3-O1,Describe how an emerging technology matures,Simplified project-team interpretation of Module 3
-3.0,Technology Creation,W3-O2,Explain how a new concept develops into a workable prototype,Simplified project-team interpretation of Module 3
-4.0,Displacement of Concepts,W4-O1,Explain how technology can displace an existing mental model,Simplified project-team interpretation of Module 4
-4.0,Displacement of Concepts,W4-O2,Differentiate concept displacement from incremental refinement,Simplified project-team interpretation of Module 4
-5.0,"Invention, Innovation and Entrepreneurship",W5-O1,Distinguish invention from innovation and commercialization,Simplified project-team interpretation of Module 5
-5.0,"Invention, Innovation and Entrepreneurship",W5-O2,Describe how entrepreneurship helps technology spread,Simplified project-team interpretation of Module 5
-6.0,Diffusion of Emerging Technologies,W6-O1,Identify Rogers adopter categories and diffusion stages,Simplified project-team interpretation of Module 6
-6.0,Diffusion of Emerging Technologies,W6-O2,Explain crossing the chasm and the five diffusion factors,Simplified project-team interpretation of Module 6
+1,Creative Destruction,W1-O1,Explain how creative destruction changes industries,Module 1: economic forces behind emerging technologies
+1,Creative Destruction,W1-O2,Distinguish technological disruption from regular product improvement,Module 1: opportunity or disruption
+2,The Creative Force,W2-O1,Explain how engineers and applied scientists each contribute to creating technology,Module 2: who creates technology and why
+2,The Creative Force,W2-O2,Describe how experimentation turns a scientific observation into a working prototype,Module 2: the creative process
+3,Technology Creation,W3-O1,Explain the shift from diminishing returns to increasing returns,"Module 3: Brian Arthur, new economic reality"
+3,Technology Creation,W3-O2,"Place a technology on the arc of technology: emerging, developing, mature",Module 3: the arc of technology
+4,Displacement of Concepts,W4-O1,Explain how a new idea comes from reframing an old concept through metaphor,"Module 4: Schön, displacement of concepts"
+4,Displacement of Concepts,W4-O2,Apply Adopt-Transform-Apply to bring an idea from another industry,"Module 4: ATA (lift, shift, drop)"
+5,"Invention, Innovation and Entrepreneurship",W5-O1,"Distinguish invention, innovation and entrepreneurship",Module 5: definitions and distinctions
+5,"Invention, Innovation and Entrepreneurship",W5-O2,Explain how entrepreneurs turn an innovation into a business and a new industry,Module 5: the arc of industry creation
+6,Diffusion of Emerging Technologies,W6-O1,Identify Rogers' adopter categories and the five stages of adoption,"Module 6: Rogers, diffusion of innovations"
+6,Diffusion of Emerging Technologies,W6-O2,Explain crossing the chasm and Rogers' five factors,Module 6: crossing the chasm

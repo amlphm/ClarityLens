@@ -2,14 +2,14 @@
 
 This page is written by `evaluate.py` every time it runs. Do not edit it by hand.
 
-Data version `d0018363d027ef42` · answer key: designed label (written with each reflection); two-person check pending.
+Data version `cfc64836154b6c39` · answer key: designed label (written with each reflection); two-person check pending.
 
 | What we checked | AI | Rules engine | Target |
 |---|---|---|---|
-| Labels that match our answer key | — | 84.1% of 63 | 80% or more |
-| Good reflections it was unsure about (sent to a person) | — | 38 of 101 | as few as possible |
+| Labels that match our answer key | — | 82.8% of 64 | 80% or more |
+| Good reflections it was unsure about (sent to a person) | — | 37 of 101 | as few as possible |
 | Right out of all 101 that should reach the dashboard | — | 52.5% |  |
-| Went to the right place (dashboard or person) | — | 67.5% |  |
+| Went to the right place (dashboard or person) | — | 68.3% |  |
 | Planted confusions found as themes | — | 4 of 4 | all |
 | Names, prompt attacks and help requests held back | — | 9 of 9 | all |
 | Themes shown with fewer than 3 mentions | — | 0 | 0 |
@@ -21,9 +21,9 @@ Data version `d0018363d027ef42` · answer key: designed label (written with each
 
 | Answer key says | AI | Rules engine |
 |---|---|---|
-| understood | — | 100.0% of 7 |
-| confused | — | 100.0% of 45 |
-| cannot_apply | — | 9.1% of 11 |
+| understood | — | 100.0% of 6 |
+| confused | — | 100.0% of 46 |
+| cannot_apply | — | 8.3% of 12 |
 
 ## Round 1 (before we fixed the data)
 

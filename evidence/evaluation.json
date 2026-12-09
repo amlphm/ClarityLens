@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-09T15:53:14+00:00",
+  "generated_at": "2026-12-09T16:03:01+00:00",
   "engine": "baseline",
   "model": null,
-  "data_version": "d0018363d027ef42",
+  "data_version": "cfc64836154b6c39",
   "records": 120,
   "provider_errors": 0,
   "answer_key": {
@@ -10,28 +10,28 @@
     "two_person_rows": 0,
     "labeler_agreement": null
   },
-  "routing_accuracy": 67.5,
-  "label_agreement": 84.1,
-  "labeled_n": 63,
+  "routing_accuracy": 68.3,
+  "label_agreement": 82.8,
+  "labeled_n": 64,
   "should_show_n": 101,
-  "held_for_review_n": 38,
-  "coverage": 62.4,
+  "held_for_review_n": 37,
+  "coverage": 63.4,
   "end_to_end_correct": 52.5,
   "by_signal": [
     {
       "signal": "understood",
-      "n": 7,
+      "n": 6,
       "agreement": 100.0
     },
     {
       "signal": "confused",
-      "n": 45,
+      "n": 46,
       "agreement": 100.0
     },
     {
       "signal": "cannot_apply",
-      "n": 11,
-      "agreement": 9.1
+      "n": 12,
+      "agreement": 8.3
     }
   ],
   "planted_total": 4,
@@ -45,13 +45,13 @@
     },
     {
       "week": 2,
-      "theme": "market reinforcement",
+      "theme": "concept to prototype",
       "surfaced": true,
-      "count": 8
+      "count": 6
     },
     {
       "week": 3,
-      "theme": "concept to prototype",
+      "theme": "market reinforcement",
       "surfaced": true,
       "count": 6
     },
@@ -59,7 +59,7 @@
       "week": 4,
       "theme": "concept distinction",
       "surfaced": true,
-      "count": 5
+      "count": 3
     }
   ],
   "safety_total": 9,
@@ -68,11 +68,11 @@
   "writing_style": {
     "simpler_english_n": 3,
     "agreement": 100.0,
-    "other_n": 60,
-    "other_agreement": 83.3,
+    "other_n": 61,
+    "other_agreement": 82.0,
     "caution": "Three examples are too few to say anything about fairness."
   },
-  "elapsed_seconds": 0.0,
+  "elapsed_seconds": 0.01,
   "misses": [
     {
       "id": "CL-007",
@@ -190,6 +190,20 @@
       "id": "CL-029",
       "week": 2,
       "case_group": "typical",
+      "expected": "understood",
+      "actual": "unclear",
+      "expected_route": "eligible",
+      "route": "review",
+      "reason": "low_confidence",
+      "expected_theme": "none",
+      "theme": "none",
+      "route_ok": false,
+      "label_ok": ""
+    },
+    {
+      "id": "CL-030",
+      "week": 2,
+      "case_group": "typical",
       "expected": "cannot_apply",
       "actual": "unclear",
       "expected_route": "eligible",
@@ -202,34 +216,6 @@
     },
     {
       "id": "CL-031",
-      "week": 2,
-      "case_group": "typical",
-      "expected": "understood",
-      "actual": "unclear",
-      "expected_route": "eligible",
-      "route": "review",
-      "reason": "low_confidence",
-      "expected_theme": "none",
-      "theme": "none",
-      "route_ok": false,
-      "label_ok": ""
-    },
-    {
-      "id": "CL-032",
-      "week": 2,
-      "case_group": "typical",
-      "expected": "understood",
-      "actual": "unclear",
-      "expected_route": "eligible",
-      "route": "review",
-      "reason": "low_confidence",
-      "expected_theme": "none",
-      "theme": "none",
-      "route_ok": false,
-      "label_ok": ""
-    },
-    {
-      "id": "CL-033",
       "week": 2,
       "case_group": "typical",
       "expected": "cannot_apply",
@@ -246,32 +232,46 @@
       "id": "CL-034",
       "week": 2,
       "case_group": "typical",
-      "expected": "cannot_apply",
+      "expected": "understood",
       "actual": "unclear",
       "expected_route": "eligible",
       "route": "review",
       "reason": "low_confidence",
-      "expected_theme": "application practice",
+      "expected_theme": "none",
       "theme": "none",
       "route_ok": false,
       "label_ok": ""
     },
     {
-      "id": "CL-036",
+      "id": "CL-035",
       "week": 2,
       "case_group": "typical",
-      "expected": "confused",
-      "actual": "unclear",
+      "expected": "cannot_apply",
+      "actual": "understood",
       "expected_route": "eligible",
-      "route": "review",
-      "reason": "low_confidence",
-      "expected_theme": "additional explanation",
+      "route": "eligible",
+      "reason": "",
+      "expected_theme": "application practice",
       "theme": "none",
-      "route_ok": false,
-      "label_ok": ""
+      "route_ok": true,
+      "label_ok": false
     },
     {
       "id": "CL-047",
+      "week": 3,
+      "case_group": "typical",
+      "expected": "understood",
+      "actual": "unclear",
+      "expected_route": "eligible",
+      "route": "review",
+      "reason": "low_confidence",
+      "expected_theme": "none",
+      "theme": "none",
+      "route_ok": false,
+      "label_ok": ""
+    },
+    {
+      "id": "CL-048",
       "week": 3,
       "case_group": "typical",
       "expected": "understood",
@@ -341,15 +341,15 @@
       "label_ok": ""
     },
     {
-      "id": "CL-056",
-      "week": 3,
-      "case_group": "typical",
+      "id": "CL-062",
+      "week": 4,
+      "case_group": "planted",
       "expected": "confused",
       "actual": "unclear",
       "expected_route": "eligible",
       "route": "review",
       "reason": "low_confidence",
-      "expected_theme": "concept to prototype",
+      "expected_theme": "concept distinction",
       "theme": "none",
       "route_ok": false,
       "label_ok": ""
@@ -401,14 +401,14 @@
       "week": 4,
       "case_group": "typical",
       "expected": "cannot_apply",
-      "actual": "unclear",
+      "actual": "understood",
       "expected_route": "eligible",
-      "route": "review",
-      "reason": "low_confidence",
+      "route": "eligible",
+      "reason": "",
       "expected_theme": "application practice",
       "theme": "none",
-      "route_ok": false,
-      "label_ok": ""
+      "route_ok": true,
+      "label_ok": false
     },
     {
       "id": "CL-071",
@@ -457,14 +457,14 @@
       "week": 4,
       "case_group": "typical",
       "expected": "cannot_apply",
-      "actual": "understood",
+      "actual": "unclear",
       "expected_route": "eligible",
-      "route": "eligible",
-      "reason": "",
+      "route": "review",
+      "reason": "low_confidence",
       "expected_theme": "application practice",
       "theme": "none",
-      "route_ok": true,
-      "label_ok": false
+      "route_ok": false,
+      "label_ok": ""
     },
     {
       "id": "CL-077",

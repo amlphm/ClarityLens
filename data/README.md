@@ -4,7 +4,7 @@ Everything here is fictional. No real student wrote any of it.
 
 | File | What it is |
 |---|---|
-| `course_context.csv` / `.json` | 6 weeks × 2 learning objectives, based on our course modules. The AI gets the current week's rows with every reflection. |
+| `course_context.csv` / `.json` | 6 weeks × 2 learning objectives taken from the course's Module 1–6 slides (the `provenance` column says which part). The AI gets the current week's rows with every reflection. |
 | `reflections.csv` / `.json` | 120 reflections: 20 fictional students (S01–S20) × 6 weeks. `objective_selected` is what the student picked. The app never reads `fictional_student`. It's there to show the 20 × 6 structure. |
 | `answer_key.csv` | The expected answer for every reflection: label, theme, pacing, and whether it should reach the dashboard or a person, with a one-line reason. `labeler_1`, `labeler_2` and `final_label` hold the two-person check. |
 | `labeling_sheet.csv` | The blind sheet for the two-person check: text only, no answers. |
@@ -18,7 +18,7 @@ Everything here is fictional. No real student wrote any of it.
 | Planted | 24 (20%) | 6 per week in Weeks 1–4: one confusion, six wordings |
 | Hard | 24 (20%) | 4 per week: short, sarcasm, identifier, prompt attack, help request, off-topic, simpler English, mixed topics |
 
-The planted and hard cases are the team's original text from Round 1. The 72 typical reflections were rewritten for Round 2.
+The hard cases and the Week 1 and 3 planted cases are the team's original text from Round 1 (Week 2 and 3 planted sets swapped weeks to match the modules). The 72 typical reflections and the Week 4 planted set were rewritten for Round 2 to match the course modules.
 
 ## Two-person check
 

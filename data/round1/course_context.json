@@ -1,0 +1,86 @@
+[
+  {
+    "week": 1.0,
+    "module_topic": "Creative Destruction",
+    "objective_id": "W1-O1",
+    "prototype_learning_objective": "Explain how creative destruction changes industries",
+    "provenance": "Simplified project-team interpretation of Module 1"
+  },
+  {
+    "week": 1.0,
+    "module_topic": "Creative Destruction",
+    "objective_id": "W1-O2",
+    "prototype_learning_objective": "Distinguish technological disruption from regular product improvement",
+    "provenance": "Simplified project-team interpretation of Module 1"
+  },
+  {
+    "week": 2.0,
+    "module_topic": "The Creative Force",
+    "objective_id": "W2-O1",
+    "prototype_learning_objective": "Explain how increasing returns can reinforce market leaders",
+    "provenance": "Simplified project-team interpretation of Module 2"
+  },
+  {
+    "week": 2.0,
+    "module_topic": "The Creative Force",
+    "objective_id": "W2-O2",
+    "prototype_learning_objective": "Describe forces behind innovation and market growth",
+    "provenance": "Simplified project-team interpretation of Module 2"
+  },
+  {
+    "week": 3.0,
+    "module_topic": "Technology Creation",
+    "objective_id": "W3-O1",
+    "prototype_learning_objective": "Describe how an emerging technology matures",
+    "provenance": "Simplified project-team interpretation of Module 3"
+  },
+  {
+    "week": 3.0,
+    "module_topic": "Technology Creation",
+    "objective_id": "W3-O2",
+    "prototype_learning_objective": "Explain how a new concept develops into a workable prototype",
+    "provenance": "Simplified project-team interpretation of Module 3"
+  },
+  {
+    "week": 4.0,
+    "module_topic": "Displacement of Concepts",
+    "objective_id": "W4-O1",
+    "prototype_learning_objective": "Explain how technology can displace an existing mental model",
+    "provenance": "Simplified project-team interpretation of Module 4"
+  },
+  {
+    "week": 4.0,
+    "module_topic": "Displacement of Concepts",
+    "objective_id": "W4-O2",
+    "prototype_learning_objective": "Differentiate concept displacement from incremental refinement",
+    "provenance": "Simplified project-team interpretation of Module 4"
+  },
+  {
+    "week": 5.0,
+    "module_topic": "Invention, Innovation and Entrepreneurship",
+    "objective_id": "W5-O1",
+    "prototype_learning_objective": "Distinguish invention from innovation and commercialization",
+    "provenance": "Simplified project-team interpretation of Module 5"
+  },
+  {
+    "week": 5.0,
+    "module_topic": "Invention, Innovation and Entrepreneurship",
+    "objective_id": "W5-O2",
+    "prototype_learning_objective": "Describe how entrepreneurship helps technology spread",
+    "provenance": "Simplified project-team interpretation of Module 5"
+  },
+  {
+    "week": 6.0,
+    "module_topic": "Diffusion of Emerging Technologies",
+    "objective_id": "W6-O1",
+    "prototype_learning_objective": "Identify Rogers adopter categories and diffusion stages",
+    "provenance": "Simplified project-team interpretation of Module 6"
+  },
+  {
+    "week": 6.0,
+    "module_topic": "Diffusion of Emerging Technologies",
+    "objective_id": "W6-O2",
+    "prototype_learning_objective": "Explain crossing the chasm and the five diffusion factors",
+    "provenance": "Simplified project-team interpretation of Module 6"
+  }
+]
